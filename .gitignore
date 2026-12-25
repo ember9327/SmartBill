@@ -1,0 +1,52 @@
+# Environment & secrets
+.env
+*.local.env
+*.pem
+*.key
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Generated exports, documents & backups (may contain customer PII)
+exports/invoices/*.pdf
+exports/receipts/*.pdf
+exports/thermal/*.pdf
+exports/documents/*.pdf
+exports/reports/*.csv
+exports/reports/*.xlsx
+exports/reports/*.pdf
+backups/*
+!backups/.gitkeep
+
+# IDE & OS metadata
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---- Added for WhatsApp/Meta integration: secrets, dumps, logs, tunnels ----
+.env.*
+!.env.example
+credentials*.json
+*token*.txt
+*.cert.pem
+.cloudflared/
+cloudflared*.log
+*.log
+logs/
+*.dump
+*.dump.sql
+database/*_backup*.sql
+mysql_data/
+.coverage
+htmlcov/
