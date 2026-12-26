@@ -156,7 +156,13 @@ def open_file_with_default_app(file_path: Union[str, Path]) -> None:
     elif sys.platform == "darwin":
         subprocess.Popen(["open", target])
     else:
-        subprocess.Popen(["xdg-open", target])
+        try:
+            subprocess.Popen(["xdg-open", target])
+        except OSError:
+            # No file opener installed (slim server image): the file is saved, so say where.
+            from tkinter import messagebox
+
+            messagebox.showinfo("File saved", f"Saved, but it cannot be opened here:\n{target}")
 
 
 def normalize_state(state: Optional[str]) -> str:

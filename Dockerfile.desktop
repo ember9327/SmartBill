@@ -1,6 +1,9 @@
 FROM python:3.12-slim
-RUN apt-get update && apt-get install -y --no-install-recommends xvfb x11vnc novnc websockify openbox tk fonts-dejavu && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends xvfb x11vnc novnc websockify openbox tk fonts-dejavu xdg-utils file shared-mime-info mupdf gnumeric && rm -rf /var/lib/apt/lists/*
 ENV TZ=Asia/Kolkata
+# Open PDFs in MuPDF, and Excel/CSV files in Gnumeric
+RUN xdg-mime default mupdf.desktop application/pdf && \
+    xdg-mime default org.gnumeric.gnumeric.desktop application/vnd.openxmlformats-officedocument.spreadsheetml.sheet text/csv
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
