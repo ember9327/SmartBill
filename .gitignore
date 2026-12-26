@@ -50,3 +50,7 @@ database/*_backup*.sql
 mysql_data/
 .coverage
 htmlcov/
+
+build/
+dist/
+*.spec

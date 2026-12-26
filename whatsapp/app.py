@@ -26,6 +26,7 @@ from config import ConfigError, configure_logging, get_config, validate
 from database.db_connection import test_connection
 from services.einvoice_service import is_irp_configured
 from utils.security import SlidingWindowRateLimiter, verify_meta_signature
+from whatsapp.desktop_access import router as desktop_router
 from whatsapp.gemini_service import is_gemini_configured
 from whatsapp.invoice_workflow import process_incoming_message, reject_unidentified_sender
 from whatsapp.meta_client import MetaWhatsAppClient, get_meta_config, is_meta_configured
@@ -57,6 +58,7 @@ app = FastAPI(
     version="2.1.0",
     lifespan=lifespan,
 )
+app.include_router(desktop_router)
 
 # Pre-signature limiter: generous, only to blunt floods of unauthenticated requests.
 _ip_limiter = SlidingWindowRateLimiter(max_requests=300, window_seconds=60)
